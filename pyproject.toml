@@ -1,0 +1,27 @@
+[project]
+name = "export-finance"
+version = "0.1.0"
+description = "Extract transactions from Taipei Fubon Bank and Wise exports, then sync to Maybe Finance"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "xlrd>=2.0",
+]
+
+[project.scripts]
+export-finance = "export_finance.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/export_finance"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
